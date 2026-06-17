@@ -1,11 +1,13 @@
 const path = require('path');
 const express = require('express');
 const session = require('express-session');
-const config = require('./config');
-const searchRoutes = require('./routes/search');
-const adminRoutes = require('./routes/admin');
+const config = require('./src/config');
+const searchRoutes = require('./src/routes/search');
+const adminRoutes = require('./src/routes/admin');
 
 const app = express();
+const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
 
 app.set('trust proxy', 1);
 app.use(express.json());
@@ -30,24 +32,15 @@ app.get('/', (_req, res) => {
   res.sendFile(path.join(config.publicDir, 'index.html'));
 });
 
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
+
 app.use('/api', searchRoutes);
 app.use('/api/admin', adminRoutes);
 
-app.use((req, res) => {
-  if (req.method === 'GET' && !req.path.startsWith('/api')) {
-    return res.sendFile(path.join(config.publicDir, 'index.html'));
-  }
-  res.status(404).json({ error: 'Not found' });
-});
-
-app.listen(config.port, config.host, () => {
-  console.log(`AIDENPIERCE v4 running on port ${config.port}`);
-  if (!config.adminPassword) {
-    console.warn('ADMIN_PASSWORD not set — admin logs disabled.');
-  }
-  if (!config.leakToken) {
-    console.warn('LEAK_TOKEN not set — search will not work.');
-  }
+app.listen(PORT, HOST, () => {
+  console.log(`AIDENPIERCE running on port ${PORT}`);
 });
 
 module.exports = app;

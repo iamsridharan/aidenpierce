@@ -17,6 +17,6 @@ module.exports = {
     'change-me-in-hostinger-env-vars',
 
   host: process.env.HOST || '0.0.0.0',
-  port: parseInt(process.env.PORT || '5000', 10),
+  port: parseInt(process.env.PORT || '3000', 10),
   isProduction: process.env.NODE_ENV === 'production',
 };

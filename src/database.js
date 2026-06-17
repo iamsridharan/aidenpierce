@@ -1,25 +1,27 @@
 const fs = require('fs');
-const { DatabaseSync } = require('node:sqlite');
+const path = require('path');
 const config = require('./config');
+
+const logsPath = path.join(config.dataDir, 'logs.json');
 
 fs.mkdirSync(config.dataDir, { recursive: true });
 
-const db = new DatabaseSync(config.dbPath);
+if (!fs.existsSync(logsPath)) {
+  fs.writeFileSync(logsPath, '[]', 'utf8');
+}
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS search_logs (
-    id TEXT PRIMARY KEY,
-    timestamp TEXT NOT NULL,
-    query TEXT NOT NULL,
-    query_type TEXT,
-    limit_val INTEGER,
-    lang TEXT,
-    status TEXT,
-    db_count INTEGER DEFAULT 0,
-    item_count INTEGER DEFAULT 0,
-    cost REAL,
-    client_info TEXT
-  )
-`);
+function readLogs() {
+  try {
+    const raw = fs.readFileSync(logsPath, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
-module.exports = db;
+function writeLogs(logs) {
+  fs.writeFileSync(logsPath, JSON.stringify(logs, null, 2), 'utf8');
+}
+
+module.exports = { readLogs, writeLogs };

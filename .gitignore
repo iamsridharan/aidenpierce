@@ -1,7 +1,7 @@
 node_modules/
 .env
 data/*.db
-data/*.json
+data/logs.json
 *.log
 .DS_Store
 deploy.zip

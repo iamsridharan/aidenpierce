@@ -1,40 +1,39 @@
 const crypto = require('crypto');
-const db = require('../database');
+const { readLogs, writeLogs } = require('../database');
 const { detectQueryType, computeCost } = require('./helpers');
 
 function logSearch(query, limitVal, lang, status, dbCount = 0, itemCount = 0, clientInfo = '') {
-  const id = crypto.randomUUID();
-  const timestamp = new Date().toISOString();
-  const queryType = detectQueryType(query);
-  const cost = status === 'success' ? computeCost(limitVal) : 0;
-
-  db.prepare(
-    `INSERT INTO search_logs
-     (id, timestamp, query, query_type, limit_val, lang, status, db_count, item_count, cost, client_info)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).run(id, timestamp, query, queryType, limitVal, lang, status, dbCount, itemCount, cost, clientInfo);
+  const logs = readLogs();
+  logs.unshift({
+    id: crypto.randomUUID(),
+    timestamp: new Date().toISOString(),
+    query,
+    query_type: detectQueryType(query),
+    limit_val: limitVal,
+    lang,
+    status,
+    db_count: dbCount,
+    item_count: itemCount,
+    cost: status === 'success' ? computeCost(limitVal) : 0,
+    client_info: clientInfo,
+  });
+  writeLogs(logs.slice(0, 5000));
 }
 
 function fetchLogs(keyword, statusFilter, limit, offset) {
-  let sql = 'SELECT * FROM search_logs WHERE 1=1';
-  const params = [];
+  let logs = readLogs();
 
   if (keyword) {
-    sql += ' AND query LIKE ?';
-    params.push(`%${keyword}%`);
+    const q = keyword.toLowerCase();
+    logs = logs.filter((log) => log.query.toLowerCase().includes(q));
   }
   if (statusFilter) {
-    sql += ' AND status = ?';
-    params.push(statusFilter);
+    logs = logs.filter((log) => log.status === statusFilter);
   }
 
-  const countSql = sql.replace('SELECT *', 'SELECT COUNT(*) as total');
-  sql += ' ORDER BY timestamp DESC LIMIT ? OFFSET ?';
-
-  const rows = db.prepare(sql).all(...params, limit, offset);
-  const countRow = db.prepare(countSql).get(...params);
-
-  return { logs: rows, total: countRow?.total ?? 0 };
+  const total = logs.length;
+  const page = logs.slice(offset, offset + limit);
+  return { logs: page, total };
 }
 
 function parseLogFilters(req) {

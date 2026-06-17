@@ -2,13 +2,14 @@
   "name": "aidenpierce",
   "version": "4.0.0",
   "description": "AIDENPIERCE Open Source Intelligence v4",
-  "main": "server.js",
+  "main": "app.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node app.js",
+    "build": "npm install",
+    "dev": "node --watch app.js"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
