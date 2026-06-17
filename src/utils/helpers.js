@@ -2,7 +2,7 @@ function detectQueryType(query) {
   const q = query.trim().toLowerCase();
   if (q.includes('@') && q.split('@')[1]?.includes('.')) return 'email';
   if (q.includes('.') && !q.includes(' ')) return 'domain';
-  if (q.includes(' ') return 'name';
+  if (q.includes(' ')) return 'name';
   return 'username';
 }
 
