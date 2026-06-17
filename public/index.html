@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AIDENPIERCE Open Source Intelligence v4 — Futuristic OSINT search platform">
+  <meta name="version" content="AIDENPIERCE Open Source Intelligence version 3.0">
+  <title>AIDENPIERCE — Open Source Intelligence v4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23050509'/><path d='M8 22V10h4.2c2.8 0 4.6 1.4 4.6 3.8 0 2.2-1.6 3.6-4.2 3.6H11.2V22H8zm3.2-6.8h1c1.2 0 1.8-.6 1.8-1.6 0-1-.6-1.6-1.8-1.6h-1v3.2zM18.5 22l1.4-3.6h4.8l1.4 3.6h-3.4l-.4-1h-3.4l-.4 1h-3.4zm4.2-5.4l-1.4-3.6h3.2l-1.4 3.6h-.4z' fill='%23FF7A1C'/></svg>">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <a href="#hero" class="header__logo" aria-label="AIDENPIERCE home">
+      <svg class="header__logo-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M6 24V8h5c3.2 0 5.4 1.8 5.4 4.6 0 2.4-1.8 4-4.4 4.2L18 24h-3.6l-4.8-6.8V24H6zm4-10.4h1.2c1.4 0 2.2-.8 2.2-2 0-1.2-.8-2-2.2-2H10v4z" fill="currentColor"/>
+      </svg>
+      <span class="header__logo-text">AIDENPIERCE</span>
+    </a>
+    <nav class="header__nav" aria-label="Main navigation">
+      <a href="#hero" class="header__link">Search</a>
+      <a href="#how-it-works" class="header__link">How it works</a>
+      <a href="#contact" class="header__link">Contact</a>
+      <a href="#about" class="header__link">About</a>
+    </nav>
+    <button class="header__menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="#hero" class="mobile-nav__link">Search</a>
+    <a href="#how-it-works" class="mobile-nav__link">How it works</a>
+    <a href="#contact" class="mobile-nav__link">Contact</a>
+    <a href="#about" class="mobile-nav__link">About</a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <canvas id="heroCanvas" class="hero__canvas" aria-label="3D data network visualization"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <div class="hero__text">
+          <p class="hero__eyebrow">
+            <span class="hero__status-dot"></span>
+            Engine v3.0 · Interface v4
+          </p>
+          <h1 class="hero__title">
+            <span class="hero__title-main">AIDENPIERCE</span>
+            <span class="hero__title-sub">Open Source Intelligence v4</span>
+          </h1>
+          <p class="hero__desc">
+            Query emails, usernames, domains, and identities across structured leak datasets.
+            Precision intelligence, delivered with clarity.
+          </p>
+        </div>
+
+        <div class="search-console" id="searchConsole">
+          <form class="search-console__form" id="searchForm" novalidate>
+            <label class="search-console__label" for="searchInput">
+              Type an email, username, domain, or name
+            </label>
+            <div class="search-console__input-wrap">
+              <svg class="search-console__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input
+                type="text"
+                id="searchInput"
+                class="search-console__input"
+                placeholder="example@gmail.com"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              >
+              <button type="submit" class="search-console__submit" id="searchSubmit">
+                <span>Run OSINT search</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="search-console__advanced-toggle" id="advancedToggle" aria-expanded="false">
+              <span>Advanced parameters</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="search-console__advanced" id="advancedPanel" hidden>
+              <div class="search-console__field">
+                <label for="langSelect">Language</label>
+                <select id="langSelect" class="search-console__select">
+                  <option value="en" selected>English</option>
+                  <option value="ru">Russian</option>
+                </select>
+              </div>
+              <div class="search-console__field">
+                <label for="limitSelect">Result limit</label>
+                <select id="limitSelect" class="search-console__select">
+                  <option value="100" selected>100</option>
+                  <option value="300">300</option>
+                  <option value="500">500</option>
+                  <option value="1000">1000</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results" id="results" aria-live="polite" hidden>
+      <div class="container">
+        <div class="results__header">
+          <h2 class="results__title">Intelligence Report</h2>
+          <div class="results__summary" id="resultsSummary"></div>
+        </div>
+        <p class="results__disclaimer">
+          Data shown is sourced from publicly available or previously leaked datasets. Do not misuse this information.
+        </p>
+
+        <div class="results__states">
+          <div class="results__loading" id="resultsLoading" hidden>
+            <div class="skeleton-grid">
+              <div class="skeleton skeleton--sidebar"></div>
+              <div class="skeleton skeleton--main"></div>
+            </div>
+            <p class="results__loading-text">Scanning datasets…</p>
+          </div>
+          <div class="results__error" id="resultsError" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+            </svg>
+            <p id="errorMessage">The OSINT engine is currently unavailable. Please try again.</p>
+          </div>
+          <div class="results__empty" id="resultsEmpty" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+            <p>No leaks found for this query in our current datasets.</p>
+            <span class="results__empty-hint">Try another identifier — email instead of name, or vice versa.</span>
+          </div>
+        </div>
+
+        <div class="results__grid" id="resultsGrid" hidden>
+          <aside class="results__sidebar" id="resultsSidebar" role="listbox" aria-label="Database list"></aside>
+          <div class="results__detail" id="resultsDetail" role="region" aria-label="Database details"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="pipeline" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-header__tag">Pipeline</span>
+          <h2 class="section-header__title">How it works</h2>
+          <p class="section-header__desc">From query to structured intelligence in four precise steps.</p>
+        </div>
+        <div class="pipeline__track">
+          <div class="pipeline__line" aria-hidden="true"></div>
+          <div class="pipeline__steps">
+            <article class="pipeline__step" data-step="1">
+              <div class="pipeline__step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              </div>
+              <span class="pipeline__step-num">01</span>
+              <h3>Input</h3>
+              <p>Enter identifiers — emails, usernames, domains, or full names.</p>
+            </article>
+            <article class="pipeline__step" data-step="2">
+              <div class="pipeline__step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <span class="pipeline__step-num">02</span>
+              <h3>Query</h3>
+              <p>AIDENPIERCE orchestrates leak databases and correlates across sources.</p>
+            </article>
+            <article class="pipeline__step" data-step="3">
+              <div class="pipeline__step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+              </div>
+              <span class="pipeline__step-num">03</span>
+              <h3>Correlation</h3>
+              <p>Engine cleans, deduplicates, and structures raw breach data.</p>
+            </article>
+            <article class="pipeline__step" data-step="4">
+              <div class="pipeline__step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 17v-2m3 2v-4m3 4v-6m2 5H7a2 2 0 01-2-2V7a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V17a2 2 0 01-2 2z"/></svg>
+              </div>
+              <span class="pipeline__step-num">04</span>
+              <h3>Insight</h3>
+              <p>Results presented visually with context, filters, and export options.</p>
+            </article>
+          </div>
+        </div>
+        <div class="pipeline__privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          <p>Privacy-first design. Queries are logged for security auditing. Sensitive fields are masked in display.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Removal / Contact -->
+    <section class="removal" id="contact">
+      <div class="container">
+        <div class="removal__card">
+          <div class="removal__glow" aria-hidden="true"></div>
+          <div class="removal__border" aria-hidden="true"></div>
+          <div class="removal__content">
+            <div class="removal__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+              </svg>
+            </div>
+            <span class="removal__tag">Your privacy matters</span>
+            <h2 class="removal__title">Want your data removed?</h2>
+            <p class="removal__text">
+              If you want to get your data removed from this site, kindly contact
+              <strong>Aiden Pierce</strong> directly. We'll review your request and respond promptly.
+            </p>
+            <a
+              href="https://t.me/AidenPierce97"
+              class="removal__telegram-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contact Aiden Pierce on Telegram @AidenPierce97"
+            >
+              <svg class="removal__telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span class="removal__telegram-label">Contact via Telegram</span>
+              <span class="removal__telegram-handle">@AidenPierce97</span>
+            </a>
+            <p class="removal__hint">Opens Telegram instantly — message Aiden Pierce to start your removal request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__content">
+            <span class="section-header__tag">About</span>
+            <h2 class="section-header__title">AIDENPIERCE</h2>
+            <p class="about__text">
+              AIDENPIERCE OSINT v3.0 engine powers the v4 interface — a refined intelligence lens
+              built for researchers, security professionals, and analysts who demand clarity without noise.
+            </p>
+            <p class="about__text about__text--muted">
+              Version 3.0 correlation engine · Version 4.0 interface · Designed for precision, restraint, and depth.
+            </p>
+          </div>
+          <div class="about__credit" id="aidenCredit">
+            <span class="about__credit-label">Designed by</span>
+            <span class="about__credit-name">Aiden Pierce</span>
+            <div class="about__credit-glow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">AIDENPIERCE</span>
+        <span class="footer__version">OSINT v3.0 · Interface v4</span>
+      </div>
+      <div class="footer__links">
+        <a href="#" class="footer__link">Terms of Use</a>
+        <a href="#" class="footer__link">Privacy Policy</a>
+        <button class="footer__dot" id="footerDot" aria-label="Footer marker" title=""></button>
+      </div>
+      <p class="footer__copy">&copy; 2026 AIDENPIERCE. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="modal-overlay" id="adminModal" hidden>
+    <div class="modal" role="dialog" aria-labelledby="adminModalTitle" aria-modal="true">
+      <h3 class="modal__title" id="adminModalTitle">Admin access</h3>
+      <form id="adminForm">
+        <input type="password" id="adminPassword" class="modal__input" placeholder="Enter password" autocomplete="off">
+        <div class="modal__actions">
+          <button type="button" class="modal__btn modal__btn--ghost" id="adminCancel">Cancel</button>
+          <button type="submit" class="modal__btn modal__btn--primary">Unlock</button>
+        </div>
+      </form>
+      <p class="modal__error" id="adminError" hidden></p>
+      <p class="modal__hint">Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd> to open this panel</p>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-panel" id="adminPanel" hidden>
+    <div class="admin-panel__header">
+      <div>
+        <h2>Search Log</h2>
+        <p class="admin-panel__subtitle">Admin only — past searches are not visible to public visitors</p>
+      </div>
+      <div class="admin-panel__header-actions">
+        <button class="admin-panel__btn" id="adminLogout">Logout</button>
+        <button class="admin-panel__close" id="adminClose" aria-label="Close admin panel">&times;</button>
+      </div>
+    </div>
+    <div class="admin-panel__filters">
+      <input type="text" id="adminKeyword" class="admin-panel__input" placeholder="Search queries…">
+      <select id="adminStatus" class="admin-panel__select">
+        <option value="">All statuses</option>
+        <option value="success">Success</option>
+        <option value="error">Error</option>
+      </select>
+      <button class="admin-panel__btn" id="adminRefresh">Refresh</button>
+      <button class="admin-panel__btn admin-panel__btn--export" id="adminExport">Export CSV</button>
+    </div>
+    <div class="admin-panel__table-wrap">
+      <table class="admin-panel__table" id="adminTable">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Query</th>
+            <th>Type</th>
+            <th>Limit</th>
+            <th>Status</th>
+            <th>DBs</th>
+            <th>Items</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+    <div class="admin-panel__pagination">
+      <button class="admin-panel__btn" id="adminPrev" disabled>Previous</button>
+      <span id="adminPageInfo">Page 1</span>
+      <button class="admin-panel__btn" id="adminNext">Next</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/js/three-scene.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
